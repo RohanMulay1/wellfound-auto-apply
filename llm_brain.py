@@ -88,7 +88,8 @@ async def evaluate_job_fit(job_title: str, job_description: str, profile: Candid
                 {"role": "user", "content": user_message},
             ],
             temperature=0.0,
-            max_tokens=200,
+            max_tokens=300,
+            reasoning_effort="low",
             response_format={"type": "json_object"},
         )
         raw = (response.choices[0].message.content or "{}").strip()
@@ -139,7 +140,8 @@ async def generate_cover_letter(company: str, role: str, job_description: str, p
                 {"role": "user", "content": user_message},
             ],
             temperature=0.4,
-            max_tokens=160,
+            max_tokens=260,
+            reasoning_effort="low",
         )
         text = (response.choices[0].message.content or "").strip()
         logger.info("Cover letter generated for %s @ %s (%d chars)", role, company, len(text))

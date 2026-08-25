@@ -21,8 +21,8 @@ class Settings(BaseSettings):
     groq_base_url: str = Field(default="https://api.groq.com/openai/v1")
     # Optional fallback when Groq hits a rate limit
     openai_api_key: str = Field(default="", description="Optional OpenAI API key used as a rate-limit fallback")
-    screen_model: str = Field(default="llama-3.1-8b-instant", description="Cheap model for job-fit screening")
-    form_model: str = Field(default="llama-3.3-70b-versatile", description="Model used to write cover letters")
+    screen_model: str = Field(default="openai/gpt-oss-20b", description="Cheap model for job-fit screening")
+    form_model: str = Field(default="openai/gpt-oss-120b", description="Model used to write cover letters")
 
     # Browser
     user_data_dir: Path = Field(
